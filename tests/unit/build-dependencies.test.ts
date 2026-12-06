@@ -22,11 +22,9 @@ it('preserves Nitro archive file expansion with the upgraded glob dependency', a
       await writeFile(join(cwd, file), file)
     }
 
-    expect(
-      glob
-        .globSync(['**/*', '!**/skip.txt'], { cwd, dot: true, nodir: true })
-        .sort(),
-    ).toEqual(['.config', 'index.txt', 'nested/post.txt'])
+    expect(glob.globSync(['**/*', '!**/skip.txt'], { cwd, dot: true, nodir: true }).sort()).toEqual(
+      ['.config', 'index.txt', 'nested/post.txt'],
+    )
   } finally {
     await rm(cwd, { recursive: true, force: true })
   }
