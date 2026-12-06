@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 
-// Exercise the upgraded glob dependency directly. Archiver 8 no longer ships
+// Exercise the installed glob dependency directly. Archiver 8 no longer ships
 // archiver-utils, so the test must not depend on that removed private package.
 const nitroRequire = createRequire(import.meta.resolve('nitropack'))
 const glob = nitroRequire('glob') as {
@@ -23,7 +23,9 @@ it('preserves Nitro archive file expansion with the upgraded glob dependency', a
     }
 
     expect(
-      glob.globSync(['**/*', '!**/skip.txt'], { cwd, dot: true, nodir: true }),
+      glob
+        .globSync(['**/*', '!**/skip.txt'], { cwd, dot: true, nodir: true })
+        .sort(),
     ).toEqual(['.config', 'index.txt', 'nested/post.txt'])
   } finally {
     await rm(cwd, { recursive: true, force: true })
