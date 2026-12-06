@@ -4,22 +4,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 
-// Resolve through Nitro so this checks its installed consumer, including nested
-// copies, rather than accidentally testing a different hoisted glob package.
+// Exercise the installed glob dependency directly. Archiver 8 no longer ships
+// archiver-utils, so the test must not depend on that removed private package.
 const nitroRequire = createRequire(import.meta.resolve('nitropack'))
-const archiverRequire = createRequire(nitroRequire.resolve('archiver'))
-const utils = archiverRequire('archiver-utils') as {
-  file: {
-    expand: (
-      options: { cwd: string; dot?: boolean; nodir?: boolean; filter?: string },
-      patterns: string[],
-    ) => string[]
-    expandMapping: (
-      patterns: string[],
-      destination: string,
-      options: { cwd: string; ext: string },
-    ) => { src: string[]; dest: string }[]
-  }
+const glob = nitroRequire('glob') as {
+  globSync: (
+    patterns: string[],
+    options: { cwd: string; dot?: boolean; nodir?: boolean; ignore?: string[] },
+  ) => string[]
 }
 
 it('preserves Nitro archive file expansion with the upgraded glob dependency', async () => {
@@ -31,12 +23,8 @@ it('preserves Nitro archive file expansion with the upgraded glob dependency', a
     }
 
     expect(
-      utils.file.expand({ cwd, dot: true, nodir: true }, ['**/*', '!**/skip.txt']).sort(),
+      glob.globSync(['**/*'], { cwd, dot: true, nodir: true, ignore: ['**/skip.txt'] }).sort(),
     ).toEqual(['.config', 'index.txt', 'nested/post.txt'])
-    expect(utils.file.expand({ cwd, filter: 'isDirectory' }, ['**/*'])).toEqual(['nested'])
-    expect(
-      utils.file.expandMapping(['nested/*.txt', '!**/skip.txt'], 'bundle', { cwd, ext: '.md' }),
-    ).toEqual([{ src: [join(cwd, 'nested/post.txt')], dest: 'bundle/nested/post.md' }])
   } finally {
     await rm(cwd, { recursive: true, force: true })
   }

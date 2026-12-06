@@ -56,8 +56,7 @@ useHead({ link: [{ rel: 'canonical', href: `${config.public.appUrl}/docs` }] })
           :to="`/docs/${article.slug}`"
           class="guide-card"
           ><div class="card-top">
-            <span>{{ article.category }}</span
-            ><span aria-hidden="true">↗</span>
+            <span>{{ article.category }}</span><span aria-hidden="true">↗</span>
           </div>
           <h3>{{ article.title }}</h3>
           <p>{{ article.description }}</p>
