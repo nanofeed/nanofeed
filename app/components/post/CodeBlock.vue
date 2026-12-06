@@ -33,8 +33,7 @@ async function copy() {
 <template>
   <div class="code-block" @click.stop>
     <div class="code-toolbar">
-      <span>{{ language }}</span
-      ><button type="button" @click="copy">{{ copyStatus }}</button>
+      <span>{{ language }}</span><button type="button" @click="copy">{{ copyStatus }}</button>
     </div>
     <!-- Shiki escapes code before emitting its own highlighting markup. -->
     <!-- eslint-disable-next-line vue/no-v-html -->

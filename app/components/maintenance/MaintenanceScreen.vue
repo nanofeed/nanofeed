@@ -47,23 +47,19 @@ const pad = (value: number) => String(value).padStart(2, '0')
           <p class="caption">Estimated time remaining</p>
           <div class="countdown" aria-label="Estimated time remaining">
             <div>
-              <strong>{{ pad(countdown.days) }}</strong
-              ><span>days</span>
+              <strong>{{ pad(countdown.days) }}</strong><span>days</span>
             </div>
             <b>:</b>
             <div>
-              <strong>{{ pad(countdown.hours) }}</strong
-              ><span>hours</span>
+              <strong>{{ pad(countdown.hours) }}</strong><span>hours</span>
             </div>
             <b>:</b>
             <div>
-              <strong>{{ pad(countdown.minutes) }}</strong
-              ><span>minutes</span>
+              <strong>{{ pad(countdown.minutes) }}</strong><span>minutes</span>
             </div>
             <b>:</b>
             <div>
-              <strong>{{ pad(countdown.seconds) }}</strong
-              ><span>seconds</span>
+              <strong>{{ pad(countdown.seconds) }}</strong><span>seconds</span>
             </div>
           </div>
         </div>
